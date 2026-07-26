@@ -1,0 +1,769 @@
+{
+  "info": {
+    "name": "IronForge Fitness API",
+    "description": "REST API for IronForge Fitness Gym Management System\n\n## Authentication\n- Register and login to get JWT tokens\n- Tokens are set as httpOnly cookies automatically\n- For manual testing, copy the accessToken from login response\n- Set Authorization header: Bearer <token>\n\n## Base URL\nhttp://localhost:5000/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "trainerId",
+      "value": ""
+    },
+    {
+      "key": "classId",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    },
+    {
+      "key": "membershipId",
+      "value": ""
+    },
+    {
+      "key": "galleryId",
+      "value": ""
+    },
+    {
+      "key": "contactId",
+      "value": ""
+    },
+    {
+      "key": "announcementId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health",
+            "description": "Check if the server is running"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"+1-555-0301\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@ironforge.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          },
+          "response": []
+        },
+        {
+          "name": "Login (User)",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Profile",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/auth/me"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "John Smith Updated", "type": "text" },
+                { "key": "phone", "value": "+1-555-9999", "type": "text" },
+                { "key": "gender", "value": "male", "type": "text" },
+                { "key": "age", "value": "29", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/auth/profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"password123\",\n  \"newPassword\": \"newpassword123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/change-password"
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/forgot-password"
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/auth/logout"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users (Admin)",
+      "item": [
+        {
+          "name": "Get All Users",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/users"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/users/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"role\": \"user\",\n  \"membershipStatus\": \"active\"\n}"
+            },
+            "url": "{{baseUrl}}/users/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Membership",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"membershipId\": \"{{membershipId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/users/{{userId}}/approve-membership"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "event": [],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/users/{{userId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Trainers",
+      "item": [
+        {
+          "name": "Get All Trainers",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/trainers"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Trainer by ID",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/trainers/{{trainerId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Trainer",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "New Trainer", "type": "text" },
+                { "key": "specialization", "value": "CrossFit", "type": "text" },
+                { "key": "experience", "value": "7", "type": "text" },
+                { "key": "description", "value": "Experienced CrossFit coach dedicated to helping clients reach peak performance.", "type": "text" },
+                { "key": "socialLinks[facebook]", "value": "https://facebook.com/trainer", "type": "text" },
+                { "key": "socialLinks[instagram]", "value": "https://instagram.com/trainer", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/trainers"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Trainer",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Updated Trainer Name", "type": "text" },
+                { "key": "experience", "value": "8", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/trainers/{{trainerId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Trainer",
+          "event": [],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/trainers/{{trainerId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Classes",
+      "item": [
+        {
+          "name": "Get All Classes",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/classes"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Classes by Day",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/classes?day=monday"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Class by ID",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/classes/{{classId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Class",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Morning Cardio\",\n  \"trainer\": \"{{trainerId}}\",\n  \"day\": \"monday\",\n  \"startTime\": \"06:00\",\n  \"endTime\": \"07:00\",\n  \"capacity\": 25,\n  \"description\": \"High-energy morning cardio session\"\n}"
+            },
+            "url": "{{baseUrl}}/classes"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Class",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"capacity\": 30,\n  \"description\": \"Updated class description\"\n}"
+            },
+            "url": "{{baseUrl}}/classes/{{classId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Class",
+          "event": [],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/classes/{{classId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Memberships",
+      "item": [
+        {
+          "name": "Get All Plans",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/memberships"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Plan by ID",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/memberships/{{membershipId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Plan",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Premium Plan\",\n  \"duration\": \"6 Months\",\n  \"price\": 149.99,\n  \"benefits\": [\"Unlimited gym access\", \"All group classes\", \"Personal training sessions\"],\n  \"featured\": false\n}"
+            },
+            "url": "{{baseUrl}}/memberships"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Plan",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 129.99,\n  \"featured\": true\n}"
+            },
+            "url": "{{baseUrl}}/memberships/{{membershipId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Plan",
+          "event": [],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/memberships/{{membershipId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Get My Bookings",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/bookings"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Booking (Trainer)",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trainer\": \"{{trainerId}}\",\n  \"bookingDate\": \"2025-01-15\",\n  \"bookingTime\": \"10:00\"\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Booking (Class)",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class\": \"{{classId}}\",\n  \"bookingDate\": \"2025-01-16\",\n  \"bookingTime\": \"09:00\"\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Booking by ID",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Booking",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/cancel"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "item": [
+        {
+          "name": "Send Message",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"+1-555-0401\",\n  \"subject\": \"General Inquiry\",\n  \"message\": \"I would like to know more about your membership plans.\"\n}"
+            },
+            "url": "{{baseUrl}}/contact"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Messages (Admin)",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/contact"
+          },
+          "response": []
+        },
+        {
+          "name": "Mark as Read (Admin)",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/contact/{{contactId}}/read"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Message (Admin)",
+          "event": [],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/contact/{{contactId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "item": [
+        {
+          "name": "Get All Gallery Items",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/gallery"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Gallery Item",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "New Gym Photo", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/gallery"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Gallery Item",
+          "event": [],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/gallery/{{galleryId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Announcements",
+      "item": [
+        {
+          "name": "Get All Announcements",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/announcements"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Announcement",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Class Schedule\",\n  \"description\": \"We've added new evening yoga classes! Check the schedule for details.\"\n}"
+            },
+            "url": "{{baseUrl}}/announcements"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Announcement",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Announcement Title\",\n  \"description\": \"Updated announcement description\"\n}"
+            },
+            "url": "{{baseUrl}}/announcements/{{announcementId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Announcement",
+          "event": [],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/announcements/{{announcementId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard (Admin)",
+      "item": [
+        {
+          "name": "Get Dashboard Stats",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/dashboard/stats"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recent Activity",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": "{{baseUrl}}/dashboard/recent-activity"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
