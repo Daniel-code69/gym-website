@@ -1,10 +1,9 @@
 import { motion } from 'framer-motion'
-import { FaCheckCircle, FaQuoteLeft } from 'react-icons/fa'
+import { FaQuoteLeft } from 'react-icons/fa'
 import SectionTitle from '../ui/SectionTitle'
 import ScrollReveal from '../ui/ScrollReveal'
 import AnimatedCounter from '../ui/AnimatedCounter'
 import { aboutStats } from '../../data/stats'
-import { staggerContainer, staggerItem } from '../../utils/animations'
 
 export default function About() {
   return (

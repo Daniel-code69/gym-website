@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion'
 import { FaInstagram, FaTwitter, FaLinkedinIn, FaStar } from 'react-icons/fa'
 import SectionTitle from '../ui/SectionTitle'
-import ScrollReveal from '../ui/ScrollReveal'
-import { trainers } from '../../data/trainers'
+import { trainers, type Trainer } from '../../data/trainers'
 import { staggerContainer, staggerItem } from '../../utils/animations'
 
 export default function Trainers() {
@@ -44,7 +43,7 @@ export default function Trainers() {
                     <div className="text-center p-6">
                       <p className="text-sm text-white/70 mb-4">{trainer.bio}</p>
                       <div className="flex flex-wrap gap-2 justify-center mb-4">
-                        {trainer.specialization.map((s) => (
+                        {trainer.specialization.map((s: string) => (
                           <span key={s} className="text-xs px-3 py-1 rounded-full bg-white/10 text-white/70">
                             {s}
                           </span>

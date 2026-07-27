@@ -1,5 +1,4 @@
-import { FaDumbbell, FaInstagram, FaTwitter, FaYoutube, FaLinkedinIn, FaMapMarkerAlt, FaPhone, FaEnvelope, FaArrowRight } from 'react-icons/fa'
-import { motion } from 'framer-motion'
+import { FaDumbbell, FaInstagram, FaTwitter, FaYoutube, FaLinkedinIn, FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa'
 import { navLinks } from '../../data/navigation'
 
 const footerLinks = {

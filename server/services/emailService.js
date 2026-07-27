@@ -3,6 +3,10 @@ const env = require('../config/env');
 
 let transporter;
 
+const isEmailConfigured = () => {
+  return !!(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS);
+};
+
 const getTransporter = () => {
   if (!transporter) {
     transporter = nodemailer.createTransport({
@@ -18,6 +22,10 @@ const getTransporter = () => {
 };
 
 const sendEmail = async (options) => {
+  if (!isEmailConfigured()) {
+    console.warn(`Email not sent — SMTP not configured. Would send to: ${options.to}, subject: "${options.subject}"`);
+    return { messageId: 'mock', accepted: [options.to] };
+  }
   const t = getTransporter();
   const mailOptions = {
     from: `IronForge Fitness <${env.SMTP_FROM}>`,
