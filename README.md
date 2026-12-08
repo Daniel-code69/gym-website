@@ -6,7 +6,7 @@
   <br />
   <h1>IronForge Fitness</h1>
   <p>
-    <strong>Premium Gym Landing Page — React + TypeScript + Tailwind CSS</strong>
+    <strong>Fitness Website & Management API — React + TypeScript + Express</strong>
   </p>
   <p>
     <a href="#features">Features</a> ·
@@ -20,7 +20,7 @@
 
 ## Overview
 
-IronForge Fitness is a modern, high-performance landing page for a premium fitness studio. Built with React and TypeScript, it features smooth animations powered by Framer Motion, a responsive design system using Tailwind CSS, and a fully-featured Node.js/Express backend for production deployment.
+IronForge Fitness is a modern, high-performance landing page for a premium fitness studio. Built with React and TypeScript, it features smooth animations powered by Framer Motion, a responsive design system using Tailwind CSS, and a Node.js/Express backend for fitness management workflows.
 
 The design emphasizes a dark, bold aesthetic with red accents, glassmorphism cards, and scroll-triggered animations — creating an immersive brand experience.
 
@@ -39,7 +39,7 @@ The design emphasizes a dark, bold aesthetic with red accents, glassmorphism car
 - **Scroll-triggered reveals** using Intersection Observer
 - **Responsive design** — mobile-first with a slide-out navigation menu
 - **Glassmorphism UI** — frosted glass cards, glow effects, gradient buttons
-- **Production-ready backend** with MongoDB, JWT auth, and file uploads
+- **Backend API** with MongoDB, JWT auth, and file uploads
 
 ## Tech Stack
 
@@ -107,7 +107,7 @@ The design emphasizes a dark, bold aesthetic with red accents, glassmorphism car
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/gym-website.git
+git clone https://github.com/Daniel-code69/gym-website.git
 cd gym-website
 
 # Install dependencies
@@ -256,12 +256,16 @@ JWT_REFRESH_SECRET=your_secure_refresh_secret
 CLIENT_URL=http://localhost:5173
 ```
 
+## Project status
+
+Development portfolio project. Review environment configuration, dependency security, authentication and authorization before deployment. Builds, automated tests and live deployment have not been independently verified for this documentation update.
+
 ## License
 
-MIT
+See repository licensing information before reusing the code.
 
 ---
 
 <div align="center">
-  <sub>Built by the IronForge Fitness Team</sub>
+  <sub>Developer portfolio project · <a href="https://github.com/Daniel-code69">GitHub profile</a></sub>
 </div>
